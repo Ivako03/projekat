@@ -1,18 +1,17 @@
-<!DOCTYPE html>
-<html>
 <head>
     <title>Program</title>
 </head>
-
 <body style="background:black; color:lime; font-family:monospace; font-size:20px;">
 <div id="tekst"></div>
-<input id="input" style="background:black; color:lime; border:none; outline:none; font-family:monospace; font-size:20px;" autofocus>
+<input id="input" 
+       style="background:black; color:lime; border:none; outline:none; font-family:monospace; font-size:20px;" 
+       autofocus>
 
 <script>
 let tekst = document.getElementById("tekst");
 let input = document.getElementById("input");
 
-let korak = 0;
+let korak = 0; // redosled pitanja
 let ime, godine, pipak, privlacna, zelis;
 
 function ispisi(t) {
@@ -25,7 +24,7 @@ function sleep(ms) {
 }
 
 async function ispisiPolako(t) {
-    for(let i = 0; i < t.length; i++) {
+    for(let i=0; i<t.length; i++) {
         tekst.innerHTML += t.charAt(i);
         await sleep(300);
     }
@@ -33,55 +32,53 @@ async function ispisiPolako(t) {
 }
 
 async function randomSlova() {
-    for(let i = 0; i < 10; i++) {
-        let slovo = String.fromCharCode(Math.floor(Math.random()*26) + 97);
+    let chars = "abcdefghijklmnopqrstuvwxyz";
+    for(let i=0; i<10; i++) {
+        let slovo = chars.charAt(Math.floor(Math.random()*chars.length));
         tekst.innerHTML += slovo;
         await sleep(300);
     }
     tekst.innerHTML += "<br>";
 }
 
+// Почетно питање
 ispisi("Unesi ime:");
 
-input.addEventListener("keydown", async function(e) {
-    if(e.key === "Enter") {
+input.addEventListener("keydown", async function(e){
+    if(e.key === "Enter"){
         let vrednost = input.value;
         input.value = "";
 
-        if(korak == 0) {
+        if(korak === 0){
             ime = vrednost;
             ispisi("Koliko imas godina?");
             korak++;
         }
-
-        else if(korak == 1) {
+        else if(korak === 1){
             godine = vrednost;
             ispisi("Da li si pipak? (true/false)");
             korak++;
         }
-
-        else if(korak == 2) {
+        else if(korak === 2){
             pipak = (vrednost === "true");
-
-            if(pipak) {
+            if(pipak){
                 ispisi("Okej pipku jedan, da li ti je iva energetski ok? (true/false)");
-                korak = 3;
+                korak++;
             } else {
                 ispisi("Ne bih se bas slozila s tim");
                 ispisi("Da li ti je iva privlacna zena? (true/false)");
                 korak = 4;
             }
         }
-
-        else if(korak == 3) {
+        else if(korak === 3){
+            // ovo je “pipak = true” grana
+            pipak = (vrednost === "true");
             ispisi("Da li ti je iva privlacna zena? (true/false)");
             korak = 4;
         }
-
-        else if(korak == 4) {
+        else if(korak === 4){
             privlacna = (vrednost === "true");
-
-            if(privlacna) {
+            if(privlacna){
                 ispisi("Okej pederu mali, klikni enter");
                 korak = 5;
             } else {
@@ -90,26 +87,21 @@ input.addEventListener("keydown", async function(e) {
                 korak = 7;
             }
         }
-
-        else if(korak == 5) {
+        else if(korak === 5){
             ispisi("Iva takodje misli da si ti jedna veoma privlacna zena");
             korak = 6;
         }
-
-        else if(korak == 6) {
+        else if(korak === 6){
             ispisi("Nastavljamo dalje...");
             korak = 7;
         }
-
-        else if(korak == 7) {
+        else if(korak === 7){
             ispisi("Da li ti je bilo lepo sinoc? (true/false)");
             korak = 8;
         }
-
-        else if(korak == 8) {
+        else if(korak === 8){
             zelis = (vrednost === "true");
-
-            if(zelis) {
+            if(zelis){
                 ispisi("Bilo je i meni");
                 ispisi("Od tvog poljubca mi je u glavi samo:");
                 await sleep(1000);
@@ -122,13 +114,11 @@ input.addEventListener("keydown", async function(e) {
                 korak = 9;
             }
         }
-
-        else if(korak == 9) {
+        else if(korak === 9){
             ispisi("Pazi sad ovo:");
             korak = 10;
         }
-
-        else if(korak == 10) {
+        else if(korak === 10){
             await ispisiPolako("Slatka si <333");
             ispisi("Mozda mi ovo programiranje nije toliko lose");
             ispisi("A ni muvanje..");
@@ -136,7 +126,6 @@ input.addEventListener("keydown", async function(e) {
             await ispisiPolako("Pozdrav maaaala");
             korak = 11;
         }
-
     }
 });
 </script>
